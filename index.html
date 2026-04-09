@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case A Redesign — COVID-19 World Map</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">CS5346 Assignment 2 · Case A redesign</p>
+          <h1>Global COVID-19 map of daily new cases</h1>
+          <p class="subtitle">
+            A geospatial redesign that keeps the map view, adds a calendar-style date selector,
+            and lets the user compare raw totals against per-capita values with either linear or log scaling.
+          </p>
+        </div>
+        <div class="date-card">
+          <span>Selected date</span>
+          <strong id="snapshot-date">—</strong>
+          <small id="country-count">—</small>
+        </div>
+      </header>
+
+      <section class="controls-panel">
+        <div class="control-group">
+          <label class="group-label">Metric</label>
+          <div class="segmented" id="metric-toggle">
+            <button class="active" data-metric="new_cases_per_million">New cases per million</button>
+            <button data-metric="new_cases">Raw new cases</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="group-label" for="scale-select">Scale</label>
+          <select id="scale-select">
+            <option value="linear" selected>Linear</option>
+            <option value="log">Logarithmic</option>
+          </select>
+        </div>
+
+        <div class="control-group date-group">
+          <label class="group-label" for="date-input">Date</label>
+          <div class="date-row">
+            <input id="date-input" type="date" />
+            <button id="latest-button" type="button">Latest</button>
+          </div>
+          <span class="helper-text" id="date-range">Loading available dates…</span>
+        </div>
+      </section>
+
+      <section class="viz-layout">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 id="chart-title">New cases per million</h2>
+              <p id="chart-description">Population-adjusted comparison across countries for the selected date.</p>
+            </div>
+            <div class="legend-note" id="legend-note">Linear scale preserves absolute magnitude. Switch to log to reveal more mid-range differences.</div>
+          </div>
+          <div id="status-message" class="status-message">Loading data…</div>
+          <div id="map"></div>
+        </div>
+
+        <aside class="notes-card">
+          <div class="ranking-block">
+            <div class="ranking-header">
+              <h3>Top countries in current view</h3>
+              <span id="ranking-label">New cases per million · linear scale</span>
+            </div>
+            <ol id="top-list"></ol>
+            <div id="country-detail" class="country-detail" hidden></div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footnote">
+        Source data comes from the provided OWID-style CSV. The page queries the Python server for the selected date and redraws the choropleth using only that daily slice.
+      </footer>
+    </div>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
